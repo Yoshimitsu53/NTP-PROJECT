@@ -1,18 +1,18 @@
 package payment;
 
-import subscription.subscription;
+import subscription.Subscription;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
 // Bir aboneliğin ödeme takvimi.
-// subscription'daki date alanı "yyyy-MM-dd" (örn: 2026-12-01) biçiminde olmalı.
+// Subscription'daki date alanı "yyyy-MM-dd" (örn: 2026-12-01) biçiminde olmalı.
 public class PaymentSchedule {
 
-    private subscription sub;           // takvimi tutulan abonelik
+    private Subscription sub;           // takvimi tutulan abonelik
     private LocalDate nextPaymentDate;  // bir sonraki ödeme tarihi
     private int periodMonths;           // kaç ayda bir ödeme: 1 = aylık, 12 = yıllık
 
-    public PaymentSchedule(subscription sub, int periodMonths) {
+    public PaymentSchedule(Subscription sub, int periodMonths) {
         if (periodMonths <= 0) { // geçersiz periyot girilirse aylık kabul et
             periodMonths = 1;
         }
@@ -22,13 +22,13 @@ public class PaymentSchedule {
     }
 
     // Method Overloading: periyot verilmezse aylık kabul edilir
-    public PaymentSchedule(subscription sub) {
+    public PaymentSchedule(Subscription sub) {
         this.sub = sub;
         this.periodMonths = 1;
         this.nextPaymentDate = LocalDate.parse(sub.getDate());
     }
 
-    public subscription getSub() {
+    public Subscription getSub() {
         return sub;
     }
 
