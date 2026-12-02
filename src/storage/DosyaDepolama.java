@@ -9,12 +9,13 @@ import java.util.List;
 
 // Tüm depolama sınıflarının ortak üst sınıfı.
 // Dosyaya yazma ve dosyadan okuma işlerini tek yerde toplar.
+// Depolanabilir interface'ini uygular: kaydet() ve yukle() metotlarını alt sınıflar yazar.
 
-public abstract class DosyaDepolama {
+public abstract class DosyaDepolama implements Depolanabilir {   // ← 1. DEĞİŞİKLİK: implements Depolanabilir eklendi
 
     private static final String KLASOR = "veriler";
 
-    private String dosyaAdi; //
+    private String dosyaAdi;
 
     public DosyaDepolama(String dosyaAdi) {
         this.dosyaAdi = dosyaAdi;
@@ -24,9 +25,6 @@ public abstract class DosyaDepolama {
         return dosyaAdi;
     }
 
-
-
-
     protected void satirlariYaz(List<String> satirlar) throws DepolamaHatasi {
         try {
             Files.createDirectories(Paths.get(KLASOR));
@@ -35,7 +33,6 @@ public abstract class DosyaDepolama {
             throw new DepolamaHatasi(dosyaAdi + " dosyasına yazılamadı.");
         }
     }
-
 
     protected List<String> satirlariOku() throws DepolamaHatasi {
         Path yol = Paths.get(KLASOR, dosyaAdi);
@@ -49,9 +46,6 @@ public abstract class DosyaDepolama {
         }
     }
 
-
-    public abstract void kaydet() throws DepolamaHatasi;
-
-
-    public abstract void yukle() throws DepolamaHatasi;
+    // ← 2. DEĞİŞİKLİK: en alttaki iki "public abstract void" satırı silindi.
+    //    kaydet() ve yukle() artık Depolanabilir interface'inde tanımlı.
 }
