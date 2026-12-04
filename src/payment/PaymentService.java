@@ -22,6 +22,10 @@ public class PaymentService {
         System.out.println("Odeme kaydedildi: " + payment);
     }
 
+    public ArrayList<Payment> getPayments(){
+        return new ArrayList<>(payments);   // stroge sınıfına verilerin  bir kopyasını oluşturmak için yazıldı
+    }
+
     // Tüm ödemeleri listeler
     public void listPayments() {
         System.out.println("--- Tum Odemeler ---");

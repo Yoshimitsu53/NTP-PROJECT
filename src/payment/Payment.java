@@ -1,35 +1,35 @@
 package payment;
 
-import subscription.subscription;
+import subscription.Subscription;
 import java.time.LocalDate;
 
 // Bir ödemeyi temsil eder: hangi abonelik, ne kadar, hangi tarih.
 public class Payment {
 
-    private subscription sub;       // ödemenin ait olduğu abonelik
+    private Subscription sub;       // ödemenin ait olduğu abonelik
     private double amount;          // ödeme tutarı
     private LocalDate paymentDate;  // ödeme tarihi
 
     // Constructor: tutarı biz veriyoruz
-    public Payment(subscription sub, double amount, LocalDate paymentDate) {
+    public Payment(Subscription sub, double amount, LocalDate paymentDate) {
         this.sub = sub;
         this.amount = amount;
         this.paymentDate = paymentDate;
     }
 
     // Method Overloading: tutar verilmezse aboneliğin fiyatı kullanılır
-    public Payment(subscription sub, LocalDate paymentDate) {
+    public Payment(Subscription sub, LocalDate paymentDate) {
         this.sub = sub;
         this.amount = sub.getPrice();
         this.paymentDate = paymentDate;
     }
 
     // Getter ve Setter metotları
-    public subscription getSub() {
+    public Subscription getSub() {
         return sub;
     }
 
-    public void setSub(subscription sub) {
+    public void setSub(Subscription sub) {
         this.sub = sub;
     }
 

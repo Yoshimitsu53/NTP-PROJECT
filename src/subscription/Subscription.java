@@ -1,17 +1,35 @@
 package subscription;
 
-public abstract class subscription { //tüm aboneliklerin ortak kalıbı burası
+public abstract class Subscription { //tüm aboneliklerin ortak kalıbı burası
     private static int idCounter = 1; // tüm abonelikler için ortak çalışan otomatik id sayacı
     private final int id; // abonelik idsi sonradan değiştirilemesin diye final eklendi
     private String name;
     private double price;
     private String date;
-    public subscription(String name, double price, String date) { // 4 temel bilgiyi aldı
+    public Subscription(String name, double price, String date) { // 4 temel bilgiyi aldı
         setName(name); // veriler kurucuda doğrudan setter doğrulamasından geçiriliyor
         setPrice(price);
         setDate(date);
         this.id = idCounter++; // dışarıdan id alma kaldırıldı, otomatik 1, 2, 3 diye atanıyor
     }
+
+
+    protected Subscription(int id,String name,double price,String date){
+        if (id<=0){
+            throw new IllegalArgumentException("ID pozitif olmalı.");
+        }
+        setName(name);
+        setPrice(price);
+        setDate(date);
+        this.id=id;
+        if(id>=idCounter){
+            idCounter= id+1;
+
+        }
+    }
+
+
+
     public int getId() {
         return id;}
     public String getName() {

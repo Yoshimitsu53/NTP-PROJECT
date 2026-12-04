@@ -1,23 +1,23 @@
 package payment;
 
-import subscription.subscription;
+import subscription.Subscription;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
 // Ücretsiz deneme süresini takip eder.
 public class TrialPeriod {
 
-    private subscription sub;      // deneme yapılan abonelik
+    private Subscription sub;      // deneme yapılan abonelik
     private LocalDate startDate;   // deneme başlangıcı
     private LocalDate endDate;     // deneme bitişi
 
-    public TrialPeriod(subscription sub, LocalDate startDate, LocalDate endDate) {
+    public TrialPeriod(Subscription sub, LocalDate startDate, LocalDate endDate) {
         this.sub = sub;
         this.startDate = startDate;
         this.endDate = endDate;
     }
 
-    public subscription getSub() {
+    public Subscription getSub() {
         return sub;
     }
 
