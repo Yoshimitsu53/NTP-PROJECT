@@ -1,0 +1,9 @@
+DIJITAL;1;Spotify Premium;99.0;2026-01-10;1
+DIJITAL;2;Netflix Premium;229.0;2026-02-15;1
+SPOR;3;Fitness Salonu;1200.0;2026-03-01;1
+INTERNET;4;Fiber Internet;599.0;2026-04-05;1
+TELEFON;5;Mobil Hat;450.0;2026-05-12;1
+DIJITAL;6;Bulut Depolama Yillik;1199.0;2026-06-20;12
+DIJITAL;7;Antivirus Yillik;799.0;2026-07-01;12
+SPOR;8;Deneme Ucretsiz Uyelik;0.0;2026-08-01;1
+DIJITAL;9;netflix;300.0;2021-09-12;12
